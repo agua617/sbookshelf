@@ -392,7 +392,7 @@ const books = [
     title:'草木关情：唐诗中的植物',
     author:'牛忠泽 李璀 著',
     price:'（待填）',
-    physW:130,physH:185,
+    physW:130,physH:185,pubDate:'2027.4',
     spine:'#7a6b35',
     coverImage:null,
     samplePdf:'assets/sample-placeholder.pdf',
@@ -716,6 +716,98 @@ const books = [
       {type:'image',name:'条码',spec:'商品条码',src:'assets/books/yuji/barcode.jpg'},
       {type:'pdf',name:'版权页',spec:'CIP数据与出版信息',src:'assets/books/yuji/copyright.pdf'}
     ]
+  },
+  {
+    id:'huabing',
+    title:'画饼巨头',
+    author:'（待填作者）',
+    price:'（待填）',
+    pubDate:'2027.10',submitDate:'2027.8',
+    spine:'#b07a4a',
+    coverImage:null,
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:[],
+    brief:'（新书筹备中，内容简介待补）',
+    summary:'【内容简介 · 示例占位】\n新书筹备中，待补充真实简介。',
+    authorBio:'【作者简介 · 示例占位】\n请替换为作者真实信息。',
+    features:[],
+    materials:[
+      {type:'text',name:'内容简介',spec:''},
+      {type:'text',name:'作者简介',spec:''},
+      {type:'text',name:'本书特色与卖点',spec:''},
+      {type:'image',name:'详情图',spec:'',ph:'详情图占位'},
+      {type:'image',name:'方图',spec:'',ph:'方图占位'},
+      {type:'image',name:'实拍图',spec:'',ph:'实拍图占位'}
+    ]
+  },
+  {
+    id:'aiziji',
+    title:'爱自己，是 8 件具体的小事儿',
+    author:'（待填作者）',
+    price:'（待填）',
+    pubDate:'2027.11',
+    spine:'#c08a8f',
+    coverImage:null,
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:[],
+    brief:'（新书筹备中，内容简介待补）',
+    summary:'【内容简介 · 示例占位】\n新书筹备中，待补充真实简介。',
+    authorBio:'【作者简介 · 示例占位】\n请替换为作者真实信息。',
+    features:[],
+    materials:[
+      {type:'text',name:'内容简介',spec:''},
+      {type:'text',name:'作者简介',spec:''},
+      {type:'text',name:'本书特色与卖点',spec:''},
+      {type:'image',name:'详情图',spec:'',ph:'详情图占位'},
+      {type:'image',name:'方图',spec:'',ph:'方图占位'},
+      {type:'image',name:'实拍图',spec:'',ph:'实拍图占位'}
+    ]
+  },
+  {
+    id:'zhaoxiong',
+    title:'我要上山找熊',
+    author:'（待填作者）',
+    price:'（待填）',
+    pubDate:'2027.4',
+    spine:'#5a7a4a',
+    coverImage:null,
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:[],
+    brief:'（新书筹备中，内容简介待补）',
+    summary:'【内容简介 · 示例占位】\n新书筹备中，待补充真实简介。',
+    authorBio:'【作者简介 · 示例占位】\n请替换为作者真实信息。',
+    features:[],
+    materials:[
+      {type:'text',name:'内容简介',spec:''},
+      {type:'text',name:'作者简介',spec:''},
+      {type:'text',name:'本书特色与卖点',spec:''},
+      {type:'image',name:'详情图',spec:'',ph:'详情图占位'},
+      {type:'image',name:'方图',spec:'',ph:'方图占位'},
+      {type:'image',name:'实拍图',spec:'',ph:'实拍图占位'}
+    ]
+  },
+  {
+    id:'liaanxiang',
+    title:'梅州大侠廖安祥回忆录',
+    author:'（待填作者）',
+    price:'（待填）',
+    pubDate:'2027.4',
+    spine:'#8a4a3a',
+    coverImage:null,
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:[],
+    brief:'（新书筹备中，内容简介待补）',
+    summary:'【内容简介 · 示例占位】\n新书筹备中，待补充真实简介。',
+    authorBio:'【作者简介 · 示例占位】\n请替换为作者真实信息。',
+    features:[],
+    materials:[
+      {type:'text',name:'内容简介',spec:''},
+      {type:'text',name:'作者简介',spec:''},
+      {type:'text',name:'本书特色与卖点',spec:''},
+      {type:'image',name:'详情图',spec:'',ph:'详情图占位'},
+      {type:'image',name:'方图',spec:'',ph:'方图占位'},
+      {type:'image',name:'实拍图',spec:'',ph:'实拍图占位'}
+    ]
   }
 ];
 
@@ -766,8 +858,8 @@ function createSlot(b){
 /* 按当前列数把书切成行，每一行渲染成一块独立带底板的书架层 */
 /* 模块配置：决定显示顺序与分组，书的数据仍在 books 数组中，不改动 */
 const modules=[
-  {name:'精品图文',ids:['xiangrui','caomu','fuyang','qinghai','gugong']},
-  {name:'轻学术',ids:['makesi','xinwen','yuji','shanhai','zhizhi']},
+  {name:'精品图文',ids:['xiangrui','caomu','fuyang','qinghai','gugong','zhaoxiong','aiziji','huabing']},
+  {name:'轻学术',ids:['makesi','xinwen','yuji','shanhai','zhizhi','liaanxiang']},
   {name:'学术著作',ids:['chamu','bowuguan']},
   {name:'引进版图书',ids:['lijie','timian']}
 ];
@@ -867,6 +959,7 @@ function openBook(id,tab){
         <p class="brief">${b.brief}</p>
         <div class="fact">尺寸：${b.physW?b.physW+'×'+b.physH+'mm':'待填'}</div>
         <div class="fact">出版日期：${b.pubDate||'待填'}</div>
+        ${b.submitDate?`<div class="fact">交稿时间：${b.submitDate}</div>`:''}
         <div class="price">定价：${b.price}</div>
       </div>
     </div>
