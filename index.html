@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刘奕岐的书架 · 出版作品档案</title>
+<style>
+  /* ============ 基础与配色 ============ */
+  :root{
+    --wall1:#f3ede2; --wall2:#fbf7ef;
+    --wood1:#c9a878; --wood2:#ddc49e; --wood3:#e9d8bb;
+    --paper:#fffaf2; --paper2:#f4ead8; --ink:#5a4d3c;
+    --envelope:#f6ecd6; --envelope-line:#d4bf92; --wax:#c0574a;
+    --gold:#c2a06a;
+    --shadow:0 12px 28px rgba(120,95,60,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    color:var(--ink);
+    background:radial-gradient(1200px 600px at 50% -10%,#fdfaf4 0%,var(--wall1) 55%,#ece3d4 100%);
+    min-height:100vh;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+  /* ============ 顶部栏 ============ */
+  header{
+    padding:26px 34px 18px;
+    display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:baseline;gap:12px;color:#524636}
+  .brand h1{font-size:24px;letter-spacing:3px;font-weight:600}
+  .brand small{color:#a08f74;font-size:12px;letter-spacing:2px}
+  .search-box{
+    flex:1;min-width:260px;max-width:560px;position:relative;
+  }
+  .search-box input{
+    width:100%;padding:12px 16px 12px 42px;border-radius:24px;
+    border:1px solid rgba(180,150,100,.45);
+    background:#fffaf2;color:#5a4d3c;font-size:14px;
+    outline:none;transition:.25s;
+  }
+  .search-box input::placeholder{color:#b3a48a}
+  .search-box input:focus{background:#fff;border-color:var(--gold)}
+  .search-box .ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#b89f72;font-size:16px}
+  .search-stat{font-size:12px;color:#a8967a;margin-top:6px;padding-left:16px;min-height:16px}
+  .help-btn{
+    margin-left:auto;color:#8a7350;border:1px solid rgba(180,150,100,.55);
+    border-radius:20px;padding:8px 16px;font-size:13px;transition:.25s;
+  }
+  .help-btn:hover{background:rgba(201,168,106,.22);color:#5a4d3c}
+
+  /* ============ 书架 ============ */
+  .library{padding:8px 34px 60px;max-width:1280px;margin:0 auto}
+  .shelf-block{margin-bottom:36px}
+  .shelf-title{
+    color:#937a52;font-size:13px;letter-spacing:4px;margin-bottom:14px;
+    display:flex;align-items:center;gap:12px;font-weight:600;
+  }
+  .shelf-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,106,.5),transparent)}
+  .shelf{
+    position:relative;
+    background:linear-gradient(180deg,var(--wood2),var(--wood3));
+    border-radius:6px 6px 0 0;
+    padding:30px 26px 0;
+    display:grid;
+    align-items:end;
+    justify-items:center;
+    gap:26px 20px;
+    box-shadow:inset 0 6px 12px rgba(120,90,50,.16);
+  }
+  .shelf::after{ /* 木板厚度 */
+    content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;
+    background:linear-gradient(180deg,var(--wood1),var(--wood2));
+    border-radius:0 0 4px 4px;box-shadow:0 10px 18px rgba(120,95,60,.25);
+  }
+
+  /* ============ 正封面书与身后的信封 ============ */
+  .book-slot{position:relative;z-index:2}
+  .envelope-behind{
+    position:absolute;z-index:1;
+    left:10px;right:-10px;top:-14px;bottom:12px;
+    background:var(--envelope);
+    border:1px solid var(--envelope-line);border-radius:4px;
+    box-shadow:3px 5px 12px rgba(120,95,60,.22);
+    cursor:pointer;transition:.3s;
+  }
+  .envelope-behind::before{ /* 蜡封 */
+    content:"";position:absolute;left:50%;top:10px;transform:translateX(-50%);
+    width:18px;height:18px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#c9554a,var(--wax));
+    box-shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+  .envelope-behind::after{ /* 信封折线 */
+    content:"";position:absolute;inset:0;border-radius:4px;
+    background:linear-gradient(135deg,transparent 48%,rgba(180,150,95,.3) 50%,transparent 52%);
+  }
+  .front-book{
+    position:relative;z-index:2;
+    width:158px;height:222px;
+    border-radius:4px 7px 7px 4px;
+    display:flex;flex-direction:column;align-items:center;
+    padding:24px 14px 18px;color:#f5ecd9;cursor:pointer;
+    transition:transform .28s ease,box-shadow .28s ease;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),8px 10px 20px rgba(120,95,60,.25);
+    overflow:hidden;
+  }
+  .front-book.is-cut{background:none!important;box-shadow:none;border-radius:0;padding:0;overflow:visible}
+  .fb-deco{width:30px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-bottom:16px}
+  .fb-title{font-size:19px;font-weight:700;letter-spacing:3px;text-align:center;line-height:1.5;flex:1;display:flex;align-items:center}
+  .fb-author{font-size:11px;letter-spacing:1px;opacity:.85}
+  .fb-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .fb-shelf-img{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom center}
+  .book-slot:hover .front-book{transform:scale(1.06) translateY(-10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),12px 18px 30px rgba(120,95,60,.3)}
+  .book-slot:hover .front-book.is-cut{box-shadow:none}
+  .book-slot:hover .envelope-behind{transform:translateX(5px) rotate(2deg)}
+  .book-slot.dimmed{opacity:.18;filter:grayscale(.6)}
+  .book-slot.hidden{display:none}
+  .empty-tip{
+    color:#b9ab91;font-size:13px;padding:40px 0;text-align:center;width:100%;
+  }
+
+  /* ============ 详情覆盖层 ============ */
+  .overlay{
+    position:fixed;inset:0;z-index:50;
+    background:rgba(110,88,58,.42);
+    backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;
+    padding:30px;
+    animation:fade .3s ease;
+  }
+  .overlay.show{display:flex}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .detail{
+    width:min(1060px,100%);max-height:92vh;overflow:auto;
+    background:var(--paper);border-radius:14px;
+    box-shadow:var(--shadow);
+    animation:rise .35s ease;
+  }
+  @keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+  .detail-head{
+    display:flex;gap:30px;padding:34px 38px 28px;
+    background:linear-gradient(135deg,var(--paper2),#e7dcc4);
+    border-bottom:1px solid #e0d3b6;position:relative;
+  }
+  .close-btn{
+    position:absolute;right:22px;top:18px;font-size:22px;color:#8a7a5e;
+    width:34px;height:34px;border-radius:50%;transition:.2s;
+  }
+  .close-btn:hover{background:rgba(0,0,0,.08);color:#332a20}
+  .cover{
+    width:170px;min-width:170px;height:240px;border-radius:4px 8px 8px 4px;
+    display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+    padding:26px 16px;color:#f5ecd9;position:relative;overflow:hidden;
+    box-shadow:8px 10px 22px rgba(120,95,60,.25),inset -6px 0 10px rgba(120,95,60,.2);
+  }
+  .cover img.real-cover{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;padding:0;
+  }
+  .cover .c-deco{width:34px;height:4px;border-radius:2px;background:var(--gold)}
+  .cover .c-title{font-size:22px;letter-spacing:4px;font-weight:700;text-align:center;line-height:1.5}
+  .cover .c-author{font-size:12px;letter-spacing:2px;opacity:.85}
+  .meta{flex:1;padding-top:6px}
+  .meta h2{font-size:28px;letter-spacing:2px;margin-bottom:8px}
+  .meta .author-line{font-size:14px;color:#7a6a4e;margin-bottom:14px}
+  .meta .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tag{
+    font-size:12px;padding:4px 12px;border-radius:14px;
+    background:#ede2c8;color:#7a5f33;border:1px solid #dcc9a0;
+  }
+  .meta .brief{font-size:13.5px;line-height:1.9;color:#5c4f3b}
+  .meta .fact{margin-top:6px;font-size:13px;color:#8a6d3b}
+  .meta .price{margin-top:6px;font-size:13px;color:#8a6d3b;font-weight:600}
+
+  /* 选项卡 */
+  .tabs{display:flex;gap:4px;padding:0 38px;border-bottom:1px solid #e0d3b6;background:var(--paper)}
+  .tab{
+    padding:14px 22px;font-size:14px;color:#8a7a5e;letter-spacing:2px;
+    border-bottom:2px solid transparent;margin-bottom:-1px;transition:.2s;
+  }
+  .tab.active{color:#6b4a20;border-bottom-color:var(--gold);font-weight:600}
+  .tab-body{padding:30px 38px 38px}
+  .tab-pane{display:none}
+  .tab-pane.active{display:block;animation:fade .3s}
+
+  /* ============ PDF 样章阅读器 ============ */
+  .pdf-tip{font-size:12.5px;color:#8a7a5e;margin-bottom:12px;line-height:1.7}
+  .pdf-toolbar{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:#ede2c8;border:1px solid #d8c9a4;border-bottom:none;
+    border-radius:8px 8px 0 0;padding:10px 14px;
+  }
+  .pdf-toolbar button{
+    font-size:12.5px;color:#5c4a30;background:#fbf6e9;
+    border:1px solid #d2c29a;border-radius:14px;padding:5px 14px;transition:.2s;
+  }
+  .pdf-toolbar button:hover:not(:disabled){background:#fff;border-color:var(--gold)}
+  .pdf-toolbar button:disabled{opacity:.4;cursor:not-allowed}
+  .pdf-toolbar .pdf-info{font-size:12.5px;color:#7a6a4e;min-width:64px;text-align:center}
+  .pdf-toolbar .sep{width:1px;height:18px;background:#cdbd96;margin:0 4px}
+  .pdf-canvas-wrap{
+    height:64vh;overflow:auto;
+    background:#e9e1d3;border:1px solid #d8c9a4;border-radius:0 0 8px 8px;
+    display:flex;justify-content:center;padding:18px;
+  }
+  #pdfCanvas{box-shadow:0 8px 22px rgba(120,95,60,.28);background:#fff;display:block}
+  .pdf-loading{color:#a8946b;font-size:13px;align-self:center}
+
+  /* ============ 信封 ============ */
+  .envelope-stage{display:flex;flex-direction:column;align-items:center}
+  .envelope{
+    position:relative;width:300px;height:200px;
+    background:var(--envelope);
+    border:1px solid var(--envelope-line);border-radius:8px;
+    box-shadow:0 12px 26px rgba(0,0,0,.18);
+    transition:.4s;cursor:pointer;
+  }
+  .envelope .flap{
+    position:absolute;top:0;left:0;width:100%;height:100px;
+    background:linear-gradient(180deg,#e9dab8,#dcc89c);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;transition:transform .6s ease;z-index:3;
+    border-radius:8px 8px 0 0;
+  }
+  .envelope .wax{
+    position:absolute;left:50%;top:62px;transform:translateX(-50%);
+    width:30px;height:30px;border-radius:50%;z-index:4;
+    background:radial-gradient(circle at 35% 30%,#c9554a,var(--wax));
+    box-shadow:0 2px 5px rgba(0,0,0,.3);
+    display:flex;align-items:center;justify-content:center;
+    color:#f0d8c8;font-size:13px;transition:.4s;
+  }
+  .envelope .body-fold{
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,transparent 49%,rgba(180,150,95,.25) 50%,transparent 51%),
+               linear-gradient(45deg,transparent 49%,rgba(180,150,95,.25) 50%,transparent 51%);
+    border-radius:8px;z-index:2;
+  }
+  .envelope.open .flap{transform:rotateX(180deg);z-index:1}
+  .envelope.open .wax{opacity:0;transform:translateX(-50%) scale(.4)}
+  .envelope-hint{margin-top:16px;font-size:13px;color:#8a7a5e;letter-spacing:1px}
+  .materials{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:16px;margin-top:28px;width:100%;
+    max-height:0;overflow:hidden;opacity:0;transition:all .5s ease;
+  }
+  .materials.show{max-height:1200px;opacity:1}
+  .mat-card{
+    background:#fffdf7;border:1px solid #e2d6ba;border-radius:10px;
+    padding:16px;cursor:pointer;transition:.25s;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .mat-card:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(0,0,0,.12);border-color:var(--gold)}
+  .mat-card .m-ico{font-size:22px}
+  .mat-card .m-name{font-size:14px;font-weight:600}
+  .mat-card .m-spec{font-size:12px;color:#9a8a6c;line-height:1.6}
+  .mat-img-ph{
+    border:1px dashed #cbb98f;border-radius:6px;background:repeating-linear-gradient(45deg,#f7f1e2,#f7f1e2 8px,#f2ead8 8px,#f2ead8 16px);
+    height:96px;display:flex;align-items:center;justify-content:center;
+    color:#a8946b;font-size:12px;text-align:center;padding:8px;
+  }
+  .mat-img{
+    width:100%;height:130px;object-fit:cover;border-radius:6px;display:block;
+  }
+  .modal-img{display:block;max-width:100%;max-height:68vh;border-radius:8px;margin:0 auto}
+  .modal-file{
+    display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;
+    background:#f3ead4;border-radius:10px;color:#5d4c30;font-size:13.5px;
+  }
+
+  /* ============ 通用弹窗 ============ */
+  .modal-text{
+    width:min(640px,100%);max-height:80vh;overflow:auto;
+    background:var(--paper);border-radius:12px;padding:34px 38px;
+    animation:rise .3s ease;
+  }
+  .modal-text h3{font-size:19px;margin-bottom:16px;letter-spacing:1px}
+  .modal-text p,.modal-text li{font-size:14px;line-height:2;color:#4d4232}
+  .modal-text ul{padding-left:20px;margin-top:8px}
+  .modal-text .note{margin-top:18px;padding:12px 14px;background:#f3ead4;border-radius:8px;font-size:12.5px;color:#7a6a4e;line-height:1.8}
+
+  /* ============ 响应式 ============ */
+  @media (max-width:760px){
+    header{padding:20px}
+    .library{padding:8px 18px 50px}
+    .shelf{padding:24px 14px 0;gap:18px 12px}
+    .front-book{width:120px;height:170px;padding:18px 10px 14px}
+    .fb-title{font-size:15px;letter-spacing:2px}
+    .detail-head{flex-direction:column;align-items:center;text-align:center;padding:28px 22px}
+    .meta .tags{justify-content:center}
+    .tabs{padding:0 14px}
+    .tab-body{padding:22px 18px}
+    .help-btn{margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>刘奕岐的书架</h1>
+    <small>出版作品档案</small>
+  </div>
+  <div class="search-box">
+    <span class="ico">🔍</span>
+    <input id="searchInput" type="text" placeholder="搜书名、作者、关键词、简介内容……" autocomplete="off">
+    <div class="search-stat" id="searchStat"></div>
+  </div>
+  <button class="help-btn" id="helpBtn">使用与维护说明</button>
+</header>
+
+<main class="library" id="library"></main>
+
+<!-- 书籍详情 -->
+<div class="overlay" id="detailOverlay">
+  <div class="detail" id="detailBox"></div>
+</div>
+
+<!-- 物料全文 / 说明弹窗 -->
+<div class="overlay" id="modalOverlay">
+  <div class="modal-text" id="modalBox"></div>
+</div>
+
+<script src="assets/pdfjs/pdf.min.js"></script>
+<script>
+/* ================================================================
+   书目数据区：以后每加一本新书，照这个格式复制一段即可
+   - coverImage：填封面图片路径后，书架自动用真实封面替换占位样式
+   - samplePdf：填本书样章 PDF 的路径，详情页直接嵌入 PDF 阅读器
+   ================================================================ */
+const books = [
+  {
+    id:'xiangrui',
+    title:'祥瑞百灵：国画里的动物',
+    author:'牛忠泽 李璀 著',
+    price:'198元',
+    physW:130,physH:185,pubDate:'2027.1',
+    spine:'#9e3b34',
+    coverImage:null,
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['博物','传统文化','国画','科普','一书两册'],
+    brief:'以“祥瑞”与“百灵”为意象的新中式文创套系书，含成品书与四档文创组合，从锦囊纳福到随身香事，把传统吉祥纹样带进日常。',
+    summary:'古人常把鸟兽视作祥瑞，也把对丰年与安康的期盼，画进一卷卷丹青。从赵佶笔下盘旋端门的瑞鹤，到朱瞻基的《三阳开泰图》，从崔白《双喜图》里的鹊声，到马远《松荫观鹿图》中的林泉，古人把安康、丰年与团圆的心意，都托付给了这些动物。\n\n本书精选30组传世国画，对应30组动物新知，分「入画」「知物」两卷：入画，讲述画家生平、画史流变与鉴藏故事；知物，以现代动物学解答国画中各种生灵的趣味疑问。两卷页码互引，一画一答，可对读，可查考。\n\n翻开本书，赏历代丹青，识万物性情，也读懂古人以鸟兽寄寓吉祥的文化。',
+    authorBio:'牛忠泽，中国生态学学会会员、中国动物学会鸟类学分会会员、中国野生动物保护协会科学考察委员会委员，国杰研究院湿地生态系统研究部主任，中国科学院新疆生态与地理研究所沙漠工程勘察设计所湿地事业部部长，国际湿地鸟类监测站、天山国际机场生态环境与鸟击防范研究站站长。在中国语言文化、资源与环境文理两个领域被聘为客座教授。长期从事科学考察、野生动植物保护、鸟控、科普及相关领域国际合作，对中西古典文化有广泛的兴趣和了解。\n李璀，毕业于中国人民解放军外国语学院。从大学讲台到文学编辑部，从外事翻译到国际汉语课堂，穿行于文字与文化的多重边界，曾荣立个人二等功。多年来，致力于汉英文字与文化的研习探微，在中国古典文学、绘画与美学中，寻绎自己的精神原乡。',
+    features:['配套四档文创：39 / 159 / 238 / 499 元，含书套组 207 起','新中式纸胶带、纳福卡包、百灵鸟陶瓷香插等原创物料','明信片烫金工艺，与封面视觉统一','立意卡采用花草纸，分档主题文案齐备'],
+    materials:[
+      {type:'text',name:'内容简介',spec:'可用于征订、电商、媒体通稿'},
+      {type:'text',name:'作者简介',spec:'含履历与代表作'},
+      {type:'text',name:'本书特色与卖点',spec:'策划内部口径 + 营销话术'},
+      {type:'image',name:'详情图',spec:'宽 750px 竖向长图，电商详情页',ph:'详情图占位'},
+      {type:'image',name:'方图',spec:'1080×1080，小红书 / 朋友圈传播',ph:'方图占位'},
+      {type:'image',name:'实拍图',spec:'4:3 实景与套组摆拍',ph:'实拍图占位'},
+      {type:'image',name:'封面源文件',spec:'含书脊、封底、勒口',ph:'封面文件占位'}
+    ]
+  },
+  {
+    id:'chamu',
+    title:'茶行天下：世界共享的茶艺文化',
+    author:'余悦（主编）、李捷（副主编）',
+    physW:165,physH:238,
+    price:'89元',
+    spine:'#6b8e63',
+    coverImage:'assets/books/chamu/cover.png',
+    shelfImage:'assets/books/chamu/3d-cut.png',
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['茶文化','茶艺','双语','国际传播','文明互鉴','文化'],
+    brief:'以茶为媒，双语为桥。汇聚全球洞察，展现多元视野。东方茶艺的国际表达，文明互鉴的鲜活范本。',
+    summary:'历史悠久的中国茶艺与茶文化正伴随着国际交往、中外贸易走向越来越广阔的地域。《茶艺国际水平等级评价规程》是具有中国自主知识体系的行业标准，对于中国茶文化与茶艺的国际传播、中国茶产业世界竞争力的增强以及全球茶文化的交流与文明互鉴，都有重要意义。本书汇集了来自国内外权威专家围绕茶艺国际水平等级评价授课的专题讲义，作者涵盖国际茶叶委员会主席、中国茶文化与茶艺著名专家等，他们在书中就中国茶文化的源流与茶产业发展，全球茶叶市场与不同文化中的茶叶文明展开了论述。本书不仅可以推动茶文化的传承与"走出去"，而且能为国内外茶产业的创新发展提供思路和启示。',
+    authorBio:'余悦，江西省社会科学院首席研究员、九江职业大学特聘教授、万里茶道茶学院院长，《茶文化学刊》主编、世界茶文化图书馆馆长、茗传茶文化博物馆(筹)馆长。发表论文与出版著作600多万字，主持全国与省部级课题18项、38次获全国、华东地区、省级优秀科研成果一、二、三等奖，论著被美国、日本、韩国、法国等国专家学者参考引用。\n李捷，九江职业大学教授，万里茶道茶学院常务副院长、江西省李捷茶艺技能大师工作室领办人。任中国民俗学会茶艺研究专业委员会秘书长、江西省茶叶学会常务理事。长期致力于茶艺教学与研究，主编的《中国茶艺基础教程》被广泛使用。主持省部级课题多项，发表论文20余篇，培养专业人才数千名，多次担任全国茶艺赛事裁判专家。',
+    features:[
+      '权威背书・双语呈现　本书源于首届“茶艺国际水平评价师资班”的权威讲授内容，由海内外茶文化领域专家学者联袂打造，以中英文双语形式呈现。本书既收录了全球视野下的茶艺理论、国际传播策略、感官审评技术等核心知识，又涵盖了《茶艺国际水平等级评价规程》中、英、日、韩、俄五种语言文本，为茶文化跨国交流构建了一座多语言桥梁。',
+      '全球视野・突破局限　打破传统茶文化书籍的地域局限，跳出单一文化视角，聚焦“茶艺国际共享”核心，从历史传播、标准制定、教学实践、跨文化融合等多维度，系统梳理中国茶艺走向世界的历程与路径，展现不同国家茶文化的独特魅力与共通内核。',
+      '案例实操・即学即用　包含大量真实案例与实操指南，既有国际茶叶贸易数据支撑的产业分析，也有茶艺教学、技能展示、文化推广的具体方法，还有不同国家饮茶习俗、制茶技艺的生动描摹，让读者既能领略茶文化的深厚底蕴，又能掌握实践应用的关键技能。',
+      '雅俗共赏·文质兼美　文风兼具专业性与可读性，既有高屋建瓴的国际视野，又有通俗易懂的知识解构；既体现了对传统茶艺的敬畏传承，又饱含对文明互鉴的人文关怀，是兼具学术价值与实用价值的茶文化读本。'
+    ],
+    materials:[
+      {type:'text',name:'内容简介',spec:'茶艺国际传播与文明互鉴'},
+      {type:'text',name:'作者简介',spec:'余悦主编，李捷副主编'},
+      {type:'text',name:'本书特色与卖点',spec:'权威双语、全球视野、案例实操'},
+      {type:'image',name:'正封',spec:'正封面（透明底）',src:'assets/books/chamu/cover.png'},
+      {type:'image',name:'封底',spec:'封底（透明底）',src:'assets/books/chamu/back.png'},
+      {type:'image',name:'立体效果图',spec:'立体书效果（透明底）',src:'assets/books/chamu/3d.png'},
+      {type:'image',name:'主图',spec:'电商主图',src:'assets/books/chamu/main.png'},
+      {type:'image',name:'详情图',spec:'电商详情长图',src:'assets/books/chamu/detail.png'},
+      {type:'image',name:'条码',spec:'商品条码',src:'assets/books/chamu/barcode.jpg'},
+      {type:'pdf',name:'版权页',spec:'CIP数据与出版信息',src:'assets/books/chamu/copyright.pdf'}
+    ]
+  },
+  {
+    id:'caomu',
+    title:'草木关情：唐诗中的植物',
+    author:'牛忠泽 李璀 著',
+    price:'（待填）',
+    physW:130,physH:185,
+    spine:'#7a6b35',
+    coverImage:null,
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['博物','植物','自然写作'],
+    brief:'关情于草木的自然博物读本，把植物观察、古典意象与身边的自然连接在一起。',
+    summary:'【内容简介 · 示例占位】\n从《诗经》里的植物到今天小区楼下的野草，本书写中国人与草木长久的相互注视。正式上线前请替换为真实简介。',
+    authorBio:'牛忠泽，中国生态学学会会员、中国动物学会鸟类学分会会员、中国野生动物保护协会科学考察委员会委员，国杰研究院湿地生态系统研究部主任，中国科学院新疆生态与地理研究所沙漠工程勘察设计所湿地事业部部长，国际湿地鸟类监测站、天山国际机场生态环境与鸟击防范研究站站长。在中国语言文化、资源与环境文理两个领域被聘为客座教授。长期从事科学考察、野生动植物保护、鸟控、科普及相关领域国际合作，对中西古典文化有广泛的兴趣和了解。\n李璀，毕业于中国人民解放军外国语学院。从大学讲台到文学编辑部，从外事翻译到国际汉语课堂，穿行于文字与文化的多重边界，曾荣立个人二等功。多年来，致力于汉英文字与文化的研习探微，在中国古典文学、绘画与美学中，寻绎自己的精神原乡。',
+    features:['封底上架建议与 CIP 大类对齐，跨界属性以“博物”统摄','适合科普与生活美学渠道联合推广'],
+    materials:[
+      {type:'text',name:'内容简介',spec:''},
+      {type:'text',name:'作者简介',spec:''},
+      {type:'text',name:'本书特色与卖点',spec:''},
+      {type:'image',name:'详情图',spec:'',ph:'详情图占位'},
+      {type:'image',name:'方图',spec:'',ph:'方图占位'},
+      {type:'image',name:'实拍图',spec:'',ph:'实拍图占位'}
+    ]
+  },
+  {
+    id:'qinghai',
+    title:'青海：地球第三极的生态史诗',
+    author:'（待填作者）',
+    price:'（商议中）',
+    spine:'#2f5d7a',
+    coverImage:null,
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['生态','田野调查','高原','非虚构'],
+    brief:'来自青藏高原东北缘的现场非虚构，写三江源、草场、野生动物与守护它们的人。',
+    summary:'【内容简介 · 示例占位】\n青海被称为地球第三极的重要组成部分，三江之源的每一滴水都牵动下游。本书基于扎实的田野调查，呈现生态保护一线的真实故事。正式上线前请替换为真实简介。',
+    authorBio:'【作者简介 · 示例占位】\n请替换为真实信息。',
+    features:['作者具备长期田野与现场叙事能力，非纯量化研究','建设性议题：生态保护、社会托底，方向稳妥','馆配与馆店渠道适配性强'],
+    materials:[
+      {type:'text',name:'内容简介',spec:''},
+      {type:'text',name:'作者简介',spec:''},
+      {type:'text',name:'本书特色与卖点',spec:''},
+      {type:'image',name:'详情图',spec:'',ph:'详情图占位'},
+      {type:'image',name:'方图',spec:'',ph:'方图占位'},
+      {type:'image',name:'实拍图',spec:'高原田野与野生动物',ph:'实拍图占位'}
+    ]
+  },
+  {
+    id:'fuyang',
+    title:'俯仰之间——三山两盆（典藏版）',
+    author:'本书编写组（王猛 等）',
+    physW:165,physH:238,
+    price:'188.00元',
+    spine:'#8a5a3b',
+    coverImage:'assets/books/fuyang/cover.jpg',
+    shelfImage:'assets/books/fuyang/3d-cut.png',
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['新疆','三山两盆','地理科普','自然博物','地质生态','典藏版'],
+    brief:'以“三山两盆”为纲，用地质、水文、生态、矿藏四条线索解读新疆大地的山河故事。',
+    summary:'本书不仅带您领略新疆雪山、草原与湖泊的壮美，更以科学视角解析“三山两盆”的演化密码:从板块碰撞到风沙雕刻，从地质构造到生态变迁，让风景背后的大地故事浮出地表。\n透过文字与影像，您可以感受亿万年时空馈赠的自然史诗。这不仅是一场视觉的远征，更是一次地理的启蒙。新疆大地的每一道褶皱都是地质史诗的页码，等待您的展阅。',
+    authorBio:'本书由中国科学院新疆分院生态与地理研究所组织数名地质、水文、生态、矿产、动植物研究员和江苏省科学技术协会的科普作家联合编写。\n王猛：中国科学院新疆生态与地理研究所特聘研究员，意大利博洛尼亚大学特聘教授。兼任世界青年科学家联合会副理事长、中国青年科技工作者协会常务理事、新疆青年科技工作者联谊会会长。研究方向为沉积地质学、古生物学及古环境重建领域。',
+    features:[
+      '五大地理单元独立成章，以“山盆相依”脉络完整巡览新疆山河格局',
+      '每章沿地质、水文气候、生态、矿藏四条学科线索层层递进，讲清来龙去脉',
+      '精选额尔齐斯河、克拉玛依油田、阜康天池、库车大峡谷、盘龙古道等地标，见微知著',
+      '五大主题色对应五个单元，手绘科学插图收录42种动物、40种植物与20种矿物',
+      '地图与卫星遥感影像制成长幅拉页，高清实景图细节饱满',
+      '专家逐章审订、科学严谨；494页全彩，锁线裸脊可180度平摊'
+    ],
+    materials:[
+      {type:'text',name:'内容简介',spec:'雪山草原与“三山两盆”的演化密码'},
+      {type:'text',name:'作者简介',spec:'中科院新疆生地所联合编写，王猛等'},
+      {type:'text',name:'本书特色与卖点',spec:'地理框架、科学插图、典藏装帧'},
+      {type:'image',name:'封面',spec:'正封面',src:'assets/books/fuyang/cover.jpg'},
+      {type:'image',name:'封底',spec:'封底展示',src:'assets/books/fuyang/back.jpg'},
+      {type:'image',name:'立体效果图',spec:'立体书效果 / 电商图',src:'assets/books/fuyang/3d.jpg'},
+      {type:'image',name:'封面展开图',spec:'封面展开效果',src:'assets/books/fuyang/spread.jpg'},
+      {type:'image',name:'条码',spec:'商品条码',src:'assets/books/fuyang/barcode.jpg'},
+      {type:'pdf',name:'版权页',spec:'CIP数据与出版信息',src:'assets/books/fuyang/copyright.pdf'}
+    ]
+  },
+  {
+    id:'lijie',
+    title:'理解艺术',
+    author:'（待填作者 / 译者）',
+    price:'（待填）',
+    spine:'#5d4a7a',
+    coverImage:null,
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['引进版','艺术通识','译丛'],
+    brief:'面向普通读者的艺术通识入门译本，教人如何“看”一件作品，而不是背诵知识点。',
+    summary:'【内容简介 · 示例占位】\n艺术并不只属于美术馆。本书从观看方法入手，带读者理解绘画、雕塑与建筑背后的语言。正式上线前请替换为真实简介。',
+    authorBio:'【作者/译者简介 · 示例占位】\n请替换为原作者与译者的真实信息，引进版需同时标注原书名与版权信息。',
+    features:['通识入门，门槛低、受众广','译丛品牌可系列化运营','配图与版权状态需单独建账管理'],
+    materials:[
+      {type:'text',name:'内容简介',spec:''},
+      {type:'text',name:'作者与译者简介',spec:'含原版信息'},
+      {type:'text',name:'本书特色与卖点',spec:''},
+      {type:'image',name:'详情图',spec:'',ph:'详情图占位'},
+      {type:'image',name:'方图',spec:'',ph:'方图占位'},
+      {type:'image',name:'实拍图',spec:'',ph:'实拍图占位'}
+    ]
+  },
+  {
+    id:'bowuguan',
+    title:'中国博物馆学',
+    author:'（待填作者）',
+    price:'（待填）',
+    spine:'#6b5a48',
+    coverImage:null,
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['博物馆','文博','文化遗产'],
+    brief:'围绕博物馆的收藏、陈列、教育与公共服务，梳理中国博物馆发展与实务的文博读本。',
+    summary:'【内容简介 · 示例占位】\n正式上线前请替换为真实内容简介。',
+    authorBio:'【作者简介 · 示例占位】\n请替换为作者真实信息。',
+    features:[],
+    materials:[
+      {type:'text',name:'内容简介',spec:''},
+      {type:'text',name:'作者简介',spec:''},
+      {type:'text',name:'本书特色与卖点',spec:''},
+      {type:'image',name:'详情图',spec:'',ph:'详情图占位'},
+      {type:'image',name:'方图',spec:'',ph:'方图占位'},
+      {type:'image',name:'实拍图',spec:'',ph:'实拍图占位'}
+    ]
+  },
+  {
+    id:'zhizhi',
+    title:'秩秩德音：中华文明社会观',
+    author:'（待填作者）',
+    price:'（待填）',
+    spine:'#8a6a3a',
+    coverImage:null,
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['中华文明','社会观','传统文化'],
+    brief:'从“秩秩德音”切入，解读中华文明看待社会秩序、人伦关系与共同体的思想观念。',
+    summary:'【内容简介 · 示例占位】\n正式上线前请替换为真实内容简介。',
+    authorBio:'【作者简介 · 示例占位】\n请替换为作者真实信息。',
+    features:[],
+    materials:[
+      {type:'text',name:'内容简介',spec:''},
+      {type:'text',name:'作者简介',spec:''},
+      {type:'text',name:'本书特色与卖点',spec:''},
+      {type:'image',name:'详情图',spec:'',ph:'详情图占位'},
+      {type:'image',name:'方图',spec:'',ph:'方图占位'},
+      {type:'image',name:'实拍图',spec:'',ph:'实拍图占位'}
+    ]
+  },
+  {
+    id:'shanhai',
+    title:'山海之间：中华文明课堂（第二辑）',
+    author:'中华文明武夷研究院',
+    price:'68元',
+    physW:130,physH:185,pubDate:'2026.9',
+    spine:'#b8a178',
+    coverImage:'assets/books/shanhai/3d-cut.png',
+    shelfImage:'assets/books/shanhai/3d-cut.png',
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['中华文明','通识文集','大师课','非遗','福船','文化','第二辑'],
+    brief:'行至山海之间，看见文明之光。',
+    summary:'本书以宏阔视野贯通古今，立足中华文明的深厚根脉，循着历史演进的轨迹，融汇了哲学思想、历史变迁、文学艺术、民俗信仰、当代实践等多元领域，是一本多领域学者联袂呈现的通识文集。全书既深挖思想传统的核心要义，追溯民俗信仰的生成肌理，解开文学艺术的审美密码，也聚焦传统文化在现代社会的创造性转化，呈现中华文明在传承中革新、在开放中坚守的鲜明特质。\n从先贤哲思到市井烟火，从古典瑰宝到当代新篇，本书以通识性的叙事、多维度的视角，串联起中华文明的精神脉络与实践智慧，展现其绵延不绝的连续性与包容性和与时俱进的生命力，为读者搭建起理解中华文明精神内核、把握其时代价值的桥梁，助力读者在古今交汇中领略中华文明的广度与深度，于通识学习的道路上，行至山海之间，看见文明之光。',
+    authorBio:'中华文明武夷研究院由中国人民大学、南平市委市政府、武夷学院三方共建，致力于从整体上研究中华文明，阐释五千年中华文明与中国特色社会主义的内在关联，挖掘提炼中华优秀传统文化核心理念的当代价值，在传承中华文明中推动文化进步。',
+    features:[
+      '一篇一境，六域并陈\n十篇文章，十扇门，推开任何一扇，都能走进一个鲜活的文明现场。\n你可以回到孔子的门庭，听他讲“孝”的真义；也可以看儒家借一草一木的生长，推想人性最初的模样。\n你可以走进桂东北的深山，看一个迁徙而来的族群如何安顿生计；也可以循着一缕香火，看关帝如何从小城庙宇走向沿海、远渡重洋。\n你可以在柳永的慢词里，听一个旅人诉说绵长的心事；也可以驻足龙门古阳洞，看那些停在半途的北魏佛龛，如何在千年的凝望与礼拜中，成就另一种圆满。\n你可以登上宋元福船的甲板，跟随商人扬帆南下；可以沿着生态变迁的线索，重新体会人与自然的相处之道；最后到香港故宫走一走，看紫禁城的珍宝，如何在维港之畔安下新家。\n书末附录把目光投向文化与自然双重遗产，留下一个值得继续想下去的话题。'
+    ],
+    materials:[
+      {type:'text',name:'内容简介',spec:'多领域学者联袂的通识文集'},
+      {type:'text',name:'作者简介',spec:'中华文明武夷研究院'},
+      {type:'text',name:'本书特色与卖点',spec:'一篇一境，六域并陈，十堂大师课'},
+      {type:'image',name:'封面',spec:'正封面',src:'assets/books/shanhai/cover.jpg'},
+      {type:'image',name:'封底',spec:'封底',src:'assets/books/shanhai/back.jpg'},
+      {type:'image',name:'立体效果图',spec:'精装立体书',src:'assets/books/shanhai/3d.jpg'},
+      {type:'image',name:'条码',spec:'商品条码',src:'assets/books/shanhai/barcode.jpg'},
+      {type:'pdf',name:'版权页',spec:'CIP数据与出版信息',src:'assets/books/shanhai/copyright.pdf'}
+    ]
+  },
+  {
+    id:'makesi',
+    title:'马克思，请回答',
+    author:'聂锦芳、周嘉昕、张梧、夏莹、张双利',
+    price:'69元',
+    physW:148,physH:210,pubDate:'2026.1',
+    spine:'#b31b26',
+    coverImage:'assets/books/makesi/3d-cut.png',
+    shelfImage:'assets/books/makesi/3d-cut.png',
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['马克思主义','哲学','通识','996','PUA','内卷','躺平','AI','全球化','自我剥削'],
+    brief:'带着那些卷不动又躺不平的问题，重新链接马克思的“预言”，看透社会运作的方式和逻辑。',
+    summary:'马克思会怎样回应今天的社会变化？马克思的理论还能帮我们理解今天的社会问题吗？普通人如何通过马克思读懂今天的世界？\n本书以马克思经典理论和文献为经，以当代社会聚焦的现实议题为纬，通过回溯马克思理论和学说，引导读者从思想、经济、社会等角度重读马克思及其著作，理解当今世界。全书从马克思思想的起源讲起，一路关联发展、形成、实践、联系、现状，从历史背景到理论演变再到实践应用，再现伟大思想的形成过程，关照当下生活情境，使读者获得全方位的思维提升，在复杂的现代社会中定位自我价值，在高强度的社会竞争中重塑生活的意义。',
+    authorBio:'聂锦芳：北京大学哲学系教授、博士生导师，北京大学马克思主义文献研究中心主任。主要从事马克思主义文本、文献学和哲学史的研究，研究路向新颖而独到。近年来发表的大量关于马克思原始文本、文献的研究成果，在学术界引起了很大反响。\n周嘉昕：南京大学哲学系教授、博士生导师，南京大学马克思主义社会理论研究中心研究员。研究方向为马克思主义哲学史、马克思主义文本研究和国外马克思主义。\n张梧：北京大学哲学系长聘副教授。主要研究领域为马克思主义哲学史、社会发展理论、人学理论。\n夏莹：清华大学人文学院哲学系长聘教授、博士生导师，全国当代国外马克思主义研究会副会长，中国辩证唯物主义研究会理事。主要从事马克思主义哲学研究、国外马克思主义理论研究、当代法国哲学研究。\n张双利：复旦大学哲学学院教授，博士生导师。先后获上海市育才奖、宝钢优秀教师奖、复旦大学本科生"我心目中的好老师"称号。讲授的"西方马克思主义早期代表人物思想研究"被评为2013年度教育部精品视频公开课，"《共产党宣言》导读"获评2020年度上海高校市级重点课程。',
+    features:[
+      '三联中读爆款通识课，最会讲课的学术大咖带你向马克思提问',
+      '聂锦芳 北京大学哲学系教授 × 周嘉昕 南京大学哲学系教授 × 张梧 北京大学哲学系长聘副教授 × 夏莹 清华大学人文学院哲学系长聘教授 × 张双利 复旦大学哲学学院教授',
+      '5位知名学者，5个解读维度，50+ 链接马克思与今日社会的热点话题'
+    ],
+    materials:[
+      {type:'text',name:'内容简介',spec:'马克思理论回应今天的社会问题'},
+      {type:'text',name:'作者简介',spec:'聂锦芳、周嘉昕、张梧、夏莹、张双利'},
+      {type:'text',name:'本书特色与卖点',spec:'三联中读通识课，5位学者5个维度'},
+      {type:'image',name:'立体效果图',spec:'立体书效果 / 平装护封',src:'assets/books/makesi/3d.png'},
+      {type:'image',name:'主图',spec:'电商主图',src:'assets/books/makesi/main.png'},
+      {type:'image',name:'详情图',spec:'电商详情长图',src:'assets/books/makesi/detail.png'},
+      {type:'image',name:'条码',spec:'商品条码',src:'assets/books/makesi/barcode.jpg'},
+      {type:'pdf',name:'版权页',spec:'CIP数据与出版信息',src:'assets/books/makesi/copyright.pdf'}
+    ]
+  },
+  {
+    id:'xinwen',
+    title:'新闻的背面：一位中国驻美记者的新闻札记',
+    author:'陈孟统',
+    price:'79元',
+    physW:148,physH:210,pubDate:'2026.9',
+    spine:'#6b7a99',
+    coverImage:'assets/books/xinwen/cover.jpg',
+    shelfImage:'assets/books/xinwen/3d-cut.png',
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['驻美记者','白宫现场','记者手记','中美关系','新闻纪实','非虚构','中国新闻奖','中新社'],
+    brief:'写不进新闻稿里的，有时比新闻更值得记住。',
+    summary:'新闻是历史的初稿。那新闻的背面是什么?\n2018年冬，陈孟统放下行李箱、扛起折叠梯，开始了在华盛顿的驻美生涯。此后的七年里，他在白宫南草坪拍过六次“火鸡赦免”，经历过国会山的骚乱，在暴风雨夜赶走过闯进家门的醉汉，在得梅因见证过开在篮球馆里的党团会议。本书收录了他从2018年到2025年的新闻作品，以及报道和经历背后独特的个体记忆：采访之外的意外收获，漫长等待中的顿悟，以及亲历现场才显现的历史的重量。\n新闻是“易碎”的，但经历不是。本书借助“新闻的背面”，反映当代美国社会的变化及其对世界的深远影响。它更像一份历史初稿之外的草稿-记录那些在现场来不及写进报道的瞬间，那些与宏大叙事擦肩而过却留下痕迹的细小声响。',
+    authorBio:'陈孟统\n中国新闻社美国分社副总编辑兼《中国新闻周刊》美国版总编辑，2018年11月起常驻美国，任华盛顿首席记者。\n驻美期间，他现场报道了美国反种族歧视抗议示威、国会山骚乱等重大突发事件。其报道作品曾三度获中国新闻奖，其中新闻作品《记者手记:美国大选认证“终章”突变骚乱时刻》获第三十二届(2022年度)中国新闻奖通讯类一等奖。',
+    features:[
+      '七年驻美，一手现场。作者是中国新闻社美国分社副总编辑、华盛顿首席记者，2018至2025年常驻美国。书中所有报道均为一线采写，非二手编译，具有不可替代的现场感和史料价值。',
+      '亲历重大历史事件。国会山骚乱、两任总统就职、史上最长政府停摆、百万新冠逝者、特朗普与泽连斯基白宫争吵……作者以记者身份置身现场，记录历史发生的第一瞬间。',
+      '中国新闻奖得主作品。作者三度获中国新闻奖，其中《记者手记：美国大选认证“终章”突变骚乱时刻》获第三十二届中国新闻奖通讯类一等奖。本书收录该获奖作品及更多未公开发表的采访札记。',
+      '“新闻的背面”概念独特。每则“新闻背面的故事”配合两三篇新闻稿件，形成“手记+报道”的复合阅读单元。读者既看到新闻成品，也看到新闻生产背后的等待、意外、遗憾与顿悟。',
+      '中美关系的一线观察。从乒乓外交到飞虎队，从大熊猫保护到中国民居重建，从关税听证会到美联储加息——书中既有中美关系的宏观脉络，更有具体的人与事，为理解中美关系提供鲜活样本。',
+      '非虚构写作的质感。作者以克制、冷静的笔触记录亲历，既有新闻记者的客观，也有个人化的温度。暴雨夜闯进家门的醉汉、得梅因零下二十度的投票夜、白宫记者扛梯子抢机位的日常——这些细节构成了新闻头条之外的美国。'
+    ],
+    materials:[
+      {type:'text',name:'内容简介',spec:'驻美记者七年现场笔记'},
+      {type:'text',name:'作者简介',spec:'陈孟统，华盛顿首席记者'},
+      {type:'text',name:'本书特色与卖点',spec:'一手现场、中国新闻奖、非虚构'},
+      {type:'image',name:'封面',spec:'正封面',src:'assets/books/xinwen/cover.jpg'},
+      {type:'image',name:'封底',spec:'封底展示',src:'assets/books/xinwen/back.jpg'},
+      {type:'image',name:'立体效果图',spec:'立体书效果',src:'assets/books/xinwen/3d.png'},
+      {type:'image',name:'主图',spec:'电商主图',src:'assets/books/xinwen/main.png'},
+      {type:'image',name:'详情图',spec:'电商详情长图',src:'assets/books/xinwen/detail.png'},
+      {type:'image',name:'条码',spec:'商品条码',src:'assets/books/xinwen/barcode.jpg'}
+    ]
+  },
+  {
+    id:'timian',
+    title:'体面生活',
+    author:'[美]托德·梅（Todd May）',
+    price:'69元',
+    physW:148,physH:210,
+    spine:'#c26a3c',
+    coverImage:'assets/books/timian/3d-cut.png',
+    shelfImage:'assets/books/timian/3d-cut.png',
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['道德哲学','哲学','心理','自我实现','引进版','通识'],
+    brief:'在理性与感性之间定位言行，活成我们最想要的样子。',
+    summary:'道德和善行解决不了这个世界面临的所有问题，但会让我们活得更体面。\n“体面”与物质无关，它并不昂贵，它是接受平凡的坦诚，也是面对波折的坚韧。普通人的一生，若能活出希望，就是体面。\n本书向读者揭示了通往体面生活的信念与方法，引导读者沿着更合理、更可持续的思维方式，在平凡的日常情境中树立原则，理性面对复杂的世界，在每个选择中体现出原则鲜明的道德观，体面地处理周围的各种人际关系。依靠洞察力深刻和生动易懂的写作，作者在本书中展开日常生活中发人深思的思维细节，对看似空洞的话题作出了幽默且亲切的阐释，这将是一次极具启发性的阅读。',
+    authorBio:'托德·梅（Todd May）：克莱姆森大学人文学院教授，热门影视剧《至善之地》（The Good Place）哲学顾问，著有《脆弱的生活》（A Fragile Life）和《有意义的生活》（A Significant Life）等。\n蔡熙：湖南永州人，文学博士，湘潭大学文学与新闻学院教授、博导，芙蓉学者特聘教授。主持国家社科基金项目3项；发表论文70余篇，出版专著4部、译著2部；曾获第八届高等学校科学研究优秀成果奖（人文社会科学）二等奖。',
+    features:[
+      '什么是体面？怎样贴近体面的生活？成年人的体面有多昂贵？克莱姆森大学知名哲学教授托德·梅拆解自我、他人与环境之间的种种关系，讲清楚体面的内涵和边界，找到活出体面的简单路径。',
+      '只有不断付出才能收获持续的尊重？怎样才能平衡自我需求与利他的矛盾关系？本书所描绘的场景和激发的思考，将引导我们充分理解自我价值实现与理想生活的关系。'
+    ],
+    materials:[
+      {type:'text',name:'内容简介',spec:'道德哲学入门，活出体面'},
+      {type:'text',name:'作者与译者简介',spec:'托德·梅著，蔡熙译'},
+      {type:'text',name:'本书特色与卖点',spec:'编辑推荐，理性与感性之间'},
+      {type:'image',name:'外封立体图',spec:'外封立体效果',src:'assets/books/timian/3d.jpg'},
+      {type:'image',name:'内封立体图',spec:'内封立体效果',src:'assets/books/timian/inner-3d.png'},
+      {type:'image',name:'主图',spec:'电商主图',src:'assets/books/timian/main.png'},
+      {type:'image',name:'详情图',spec:'电商详情长图',src:'assets/books/timian/detail.png'},
+      {type:'image',name:'条码',spec:'商品条码',src:'assets/books/timian/barcode.jpg'},
+      {type:'image',name:'版权页',spec:'CIP数据与出版信息',src:'assets/books/timian/copyright.jpg'}
+    ]
+  },
+  {
+    id:'gugong',
+    title:'世纪故宫',
+    author:'李文儒',
+    price:'188元',
+    physW:210,physH:285,pubDate:'2025.10',
+    spine:'#d9831f',
+    coverImage:'assets/books/gugong/3d-cut.png',
+    shelfImage:'assets/books/gugong/3d-cut.png',
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['故宫','文物','历史','影像','百年','文博','精装','刷边'],
+    brief:'故宫院长说故宫，从荒芜皇城到焕发新生的影像史诗。',
+    summary:'看故宫：独一无二的百年影像变迁史\n故宫博物院原副院长李文儒首次系统整合故宫百余年间的宫廷人物、建筑格局、文物南迁、展览陈列等经典老照片，精选个人拍摄及珍藏的现代故宫照片，以残缺落寞与辉煌重生的古今对比，呈现故宫博物院成立百年以来的文物守护史和变迁史。\n读故宫：文化内涵与传承的权威解说\n600 年沧桑与重生后，我们能从故宫的历史、文化、哲学、艺术中感受到什么？作为中国古代建筑技艺和美学的巅峰，故宫既是劳动人民智慧、辛劳的结晶，又是以皇权为核心的权力和财富的象征。本书深刻阐述如何从现代理念出发理解传统文化的内涵，走出对皇权、宝物的流俗崇拜，真正读懂故宫蕴含的民族文化瑰宝。',
+    authorBio:'李文儒\n著名文化学者，文博大家，故宫博物院原副院长、研究员，中国社会科学院研究生院、中国艺术研究院、南开大学、清华大学特聘教授、博士生导师。著有《给孩子的故宫》《故宫院长说故宫》《故宫院长说皇宫》《故宫百影》《故宫百希》《故宫红书：故宫文化百科手册》等。',
+    features:[
+      '故宫前院长、文博大家李文儒先生抽丝剥茧，解读故宫文化瑰宝与精华。',
+      '私人珍藏摄影作品对比罕见百年旧照，呈现故宫沧桑变迁。',
+      '汇聚清末民初难得一见的宫廷宝贵照片，以影像再现王朝暮年史。',
+      '随书附赠故宫美学典范文创：\n1.太和殿天花方格 藏书票\n2.太和殿三交六椀菱花槅扇门 书签\n3.梁思成手绘故宫文渊阁结构图&故宫三殿格局图 海报\n4.清末紫禁城全景图 海报'
+    ],
+    materials:[
+      {type:'text',name:'内容简介',spec:'百年影像变迁史与文化权威解说'},
+      {type:'text',name:'作者简介',spec:'故宫博物院原副院长李文儒'},
+      {type:'text',name:'本书特色与卖点',spec:'影像对比、宫廷老照片、随书文创'},
+      {type:'image',name:'立体效果图',spec:'圆脊精装立体书',src:'assets/books/gugong/3d.png'},
+      {type:'image',name:'封面刷边效果图',spec:'刷边、烫印效果',src:'assets/books/gugong/edge.jpg'},
+      {type:'image',name:'条码',spec:'商品条码',src:'assets/books/gugong/barcode.jpg'},
+      {type:'image',name:'版权页',spec:'CIP数据与出版信息',src:'assets/books/gugong/copyright.jpg'}
+    ]
+  },
+  {
+    id:'yuji',
+    title:'茫茫禹迹：中华文明天下观',
+    author:'中华文明武夷研究院 主编',
+    price:'78元',
+    physW:130,physH:185,pubDate:'2026.3',
+    spine:'#a3c9b2',
+    coverImage:'assets/books/yuji/3d-cut.png',
+    shelfImage:'assets/books/yuji/3d-cut.png',
+    samplePdf:'assets/sample-placeholder.pdf',
+    tags:['中华文明','天下观','中国文化','大师课','精装','武夷论坛','协和万邦'],
+    brief:'循茫茫禹迹，探文明源流。十一堂大师课，触摸“天下观”的深邃与温度。',
+    summary:'本书以“天下观”为核心脉络，从历史源流与哲学根基出发，梳理了中华文明天下观的思想谱系，既探讨古典思想中“天下秩序”的内在张力与演变，又阐释其“协和万邦”“和而不同”的文化基因如何在历史长河中沉淀为中华民族的精神底色。面对当今世界百年未有之大变局，本书聚焦天下观的现代转换与现实意义，探讨这一古老智慧如何为构建人类命运共同体提供思想资源。本书通过解析中国在全球化进程中的角色定位、文明互鉴路径与生态文明实践，彰显中华文明天下观超越民族国家视野的当代生命力——它不是封闭的体系，而是在尊重多样性中寻求和谐共生，在文明对话中开启面向未来的新可能。',
+    authorBio:'中华文明武夷研究院由中国人民大学、南平市委市政府、武夷学院三方共建，致力于从整体上研究中华文明，阐释五千年中华文明与中国特色社会主义的内在关联，挖掘提炼中华优秀传统文化核心理念的当代价值，在传承中华文明中推动文化进步。\n杨念群，中国人民大学清史研究所教授\n陈赟，华东师范大学哲学系教授\n陈壁生，清华大学人文学院哲学系教授、中国经学研究院院长\n华林甫，中国人民大学清史研究所教授\n干春松，南开大学哲学院院长、北京大学哲学系教授\n王东杰，清华大学历史系教授\n朱刚，复旦大学中文系教授，兼任中国宋代文学学会（筹）副会长，中国苏轼研究会副会长\n孙华，北京大学考古文博学院教授\n白永瑞，韩国延世大学文学院历史系荣誉教授，细桥研究所理事长\n陈博翼，厦门大学历史与文化遗产学院教授、副主任\n刘后滨，北京航空航天大学人文与社会科学高等研究院教授\n侯深，北京大学历史学系教授',
+    features:[
+      '立足文明根脉，深度阐释中华核心思想体系\n本书扎根中华文明数千年发展历程，以宏大的历史视野与深厚的文化底蕴，聚焦中华优秀传统文化的核心精神与价值内核，系统梳理中华文明的思想源流、精神特质与文明逻辑。全书秉持客观严谨的治学态度，以文化自觉与历史自信为底色，让读者在阅读中触摸文明根脉、感悟文化精髓，筑牢对中华优秀传统文化的认知与认同。',
+      '多学科融通视野，构建全景式文明阐释框架\n本书突破单一学科的研究局限，整合人文社科多领域的研究视角与学术方法，构建起跨学科、全方位、立体化的阐释体系。作者团队兼具不同学术背景与研究专长，从多元维度切入解读中华文明核心要义。这种跨学科的融合视角，打破了传统研究的边界壁垒，让中华文明的内涵得以更全面、更立体、更通透地呈现，使读者能够从不同层面理解中华文明的丰富性、包容性与系统性。',
+      '文辞质朴醇正，兼具学术深度与大众可读性\n书中既有扎实的学术支撑与严谨的逻辑思辨，保持了极高的思想深度与学术水准，又以质朴的文字承载厚重的文化底蕴，让深奥的文明理念变得易懂可感、入心可悟。无论是具备专业知识的研究者，还是普通文化爱好者，都能在阅读中有所收获、有所启发，实现了学术性与普及性的高度统一。',
+      '贯通古今时空，彰显传统文化的当代价值\n全书以古鉴今，将传统文明智慧与现代社会发展、文化传承创新、民族精神培育相结合，揭示中华文明核心思想对当下社会发展、文化建设的启示意义。在坚守中彰显活力，让传统文化真正活在当下、服务当下，为坚定文化自信、推动文明传承发展提供了坚实的思想滋养，具有鲜明的现实意义与时代价值。',
+      '名家匠心之作，兼具研读价值与文化收藏意义\n本书由国内人文社科领域学养深厚、治学严谨的权威学者倾力撰写，凝聚了学界多年的研究心得与思想精华，每一篇章都兼具学术分量与文化分量。作者们以深厚的学术积淀、开阔的学术视野、真诚的文化情怀，将专业研究与文明传播相结合，使本书兼具学术研读价值与文化普及意义。作为系统阐释中华文明核心观念的精品读本，本书是一本兼具实用价值、文化价值与典藏价值的优质读物。'
+    ],
+    materials:[
+      {type:'text',name:'内容简介',spec:'天下观的思想谱系与当代生命力'},
+      {type:'text',name:'作者简介',spec:'中华文明武夷研究院主编，十一位学者'},
+      {type:'text',name:'本书特色与卖点',spec:'五大亮点，学术深度与大众可读性'},
+      {type:'image',name:'封面',spec:'正封面',src:'assets/books/yuji/cover.jpg'},
+      {type:'image',name:'封底',spec:'封底',src:'assets/books/yuji/back.jpg'},
+      {type:'image',name:'立体效果图',spec:'精装立体书',src:'assets/books/yuji/3d.jpg'},
+      {type:'image',name:'主图',spec:'营销宣传方图',src:'assets/books/yuji/main.png'},
+      {type:'image',name:'条码',spec:'商品条码',src:'assets/books/yuji/barcode.jpg'},
+      {type:'pdf',name:'版权页',spec:'CIP数据与出版信息',src:'assets/books/yuji/copyright.pdf'}
+    ]
+  }
+];
+
+/* ================================================================
+   渲染书架
+   ================================================================ */
+const library = document.getElementById('library');
+
+/* 根据视口宽度决定每行几本（断点与 CSS 媒体查询保持一致） */
+function getColumns(){
+  const w = window.innerWidth;
+  if(w <= 420) return 2;
+  if(w <= 760) return 3;
+  return 5;
+}
+/* 毫米→像素换算系数：随列数（视口）变化，保证真实大小关系且不溢出 */
+function getUnit(){
+  if(columns===2) return 0.7;
+  if(columns===3) return 0.85;
+  return 1.0;
+}
+let columns = getColumns();
+
+function createSlot(b){
+  const slot = document.createElement('div');
+  slot.className='book-slot';
+  slot.dataset.id=b.id;
+  const titleSize = b.title.length >= 9 ? 16 : 19; // 长书名自动缩字号
+  const pw=b.physW||130, ph=b.physH||185; // 无真实尺寸时按最小档兜底
+  const bw=Math.round(pw*getUnit()), bh=Math.round(ph*getUnit());
+  const bookInner = b.shelfImage
+    ? `<img class="fb-shelf-img" src="${b.shelfImage}" alt="${b.title}">`
+    : b.coverImage
+    ? `<img class="fb-cover-img" src="${b.coverImage}" alt="${b.title}">`
+    : `<span class="fb-deco"></span>
+       <span class="fb-title" style="font-size:${titleSize}px">${b.title}</span>
+       <span class="fb-author">${b.author}</span>`;
+  slot.innerHTML = `
+    <div class="envelope-behind" title="打开物料信封"></div>
+    <div class="front-book ${b.shelfImage?'is-cut':''}" style="width:${bw}px;height:${bh}px;${b.shelfImage?'':`background:linear-gradient(160deg,${shade(b.spine,15)},${b.spine} 55%,${shade(b.spine,-25)})`}">
+      ${bookInner}
+    </div>`;
+  slot.querySelector('.front-book').addEventListener('click',()=>openBook(b.id,'sample'));
+  slot.querySelector('.envelope-behind').addEventListener('click',e=>{e.stopPropagation();openBook(b.id,'envelope')});
+  return slot;
+}
+
+/* 按当前列数把书切成行，每一行渲染成一块独立带底板的书架层 */
+/* 模块配置：决定显示顺序与分组，书的数据仍在 books 数组中，不改动 */
+const modules=[
+  {name:'精品图文',ids:['xiangrui','caomu','fuyang','qinghai','gugong']},
+  {name:'轻学术',ids:['makesi','xinwen','yuji','shanhai','zhizhi']},
+  {name:'学术著作',ids:['chamu','bowuguan']},
+  {name:'引进版图书',ids:['lijie','timian']}
+];
+function renderLibrary(){
+  library.innerHTML='';
+  columns = getColumns();
+  modules.forEach(mod=>{
+    const title=document.createElement('div');
+    title.className='shelf-title';
+    title.textContent=mod.name;
+    library.appendChild(title);
+    const modBooks=mod.ids.map(id=>books.find(b=>b.id===id));
+    for(let i=0;i<modBooks.length;i+=columns){
+      const block = document.createElement('div');
+      block.className='shelf-block';
+      block.innerHTML = `<div class="shelf" style="grid-template-columns:repeat(${columns},1fr)">
+          <div class="empty-tip" style="display:none">没有匹配的书</div>
+        </div>`;
+      const shelf = block.querySelector('.shelf');
+      modBooks.slice(i,i+columns).forEach(b=>shelf.appendChild(createSlot(b)));
+      library.appendChild(block);
+    }
+  });
+  applySearch();
+}
+
+/* 缩放：列数变化时重新排版，保证每一行书脚下都有板 */
+let resizeTimer=null;
+window.addEventListener('resize',()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{ if(getColumns()!==columns){ renderLibrary(); } },150);
+});
+
+/* 颜色明暗工具 */
+function shade(hex,percent){
+  const n=parseInt(hex.slice(1),16);
+  let r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  const t=percent<0?0:255,p=Math.abs(percent)/100;
+  r=Math.round((t-r)*p)+r;g=Math.round((t-g)*p)+g;b=Math.round((t-b)*p)+b;
+  return `#${((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}`;
+}
+
+/* ================================================================
+   搜索：匹配书名 / 作者 / 标签 / 简介 / 特色
+   ================================================================ */
+const input=document.getElementById('searchInput');
+const stat=document.getElementById('searchStat');
+let currentQuery='';
+function applySearch(){
+  const q=currentQuery;
+  let hit=0;
+  document.querySelectorAll('.shelf').forEach(shelf=>{
+    let rowHit=0;
+    shelf.querySelectorAll('.book-slot').forEach(slot=>{
+      const b=books.find(x=>x.id===slot.dataset.id);
+      const hay=[b.title,b.author,b.brief,b.summary,b.authorBio,...b.tags,...b.features].join(' ').toLowerCase();
+      const match=!q||hay.includes(q);
+      slot.classList.toggle('hidden',!match);
+      if(match){rowHit++;hit++}
+    });
+    shelf.querySelector('.empty-tip').style.display=rowHit?'none':'block';
+  });
+  stat.textContent = q ? `找到 ${hit} 本与“${input.value.trim()}”相关的书` : '';
+}
+input.addEventListener('input',()=>{
+  currentQuery=input.value.trim().toLowerCase();
+  applySearch();
+});
+
+/* 首次渲染 */
+renderLibrary();
+
+/* ================================================================
+   详情页
+   ================================================================ */
+const detailOverlay=document.getElementById('detailOverlay');
+const detailBox=document.getElementById('detailBox');
+const modalOverlay=document.getElementById('modalOverlay');
+const modalBox=document.getElementById('modalBox');
+let currentBook=null, activePdfDoc=null;
+
+function openBook(id,tab){
+  const b=books.find(x=>x.id===id);
+  currentBook=b;
+  if(activePdfDoc){ activePdfDoc.destroy(); activePdfDoc=null; }
+  detailBox.innerHTML=`
+    <div class="detail-head">
+      <button class="close-btn" id="closeDetail">×</button>
+      <div class="cover" style="background:linear-gradient(150deg,${shade(b.spine,12)},${b.spine} 60%,${shade(b.spine,-28)})">
+        ${b.coverImage?`<img class="real-cover" src="${b.coverImage}" alt="${b.title}">`
+          :`<span class="c-deco"></span><span class="c-title">${b.title}</span><span class="c-author">${b.author}</span>`}
+      </div>
+      <div class="meta">
+        <h2>${b.title}</h2>
+        <div class="author-line">${b.author}</div>
+        <div class="tags">${b.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <p class="brief">${b.brief}</p>
+        <div class="fact">尺寸：${b.physW?b.physW+'×'+b.physH+'mm':'待填'}</div>
+        <div class="fact">出版日期：${b.pubDate||'待填'}</div>
+        <div class="price">定价：${b.price}</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab" data-tab="sample">样章试读（PDF）</button>
+      <button class="tab" data-tab="envelope">物料信封</button>
+    </div>
+    <div class="tab-body">
+      <div class="tab-pane" data-pane="sample">
+        <p class="pdf-tip">下方为本书样章 PDF，可翻页、缩放；正式使用时把真实 PDF 放入 assets 文件夹并修改数据中的 samplePdf 路径即可。</p>
+        <div class="pdf-toolbar">
+          <button id="pdfPrev">← 上一页</button>
+          <span class="pdf-info" id="pdfPageNum">加载中</span>
+          <button id="pdfNext">下一页 →</button>
+          <span class="sep"></span>
+          <button id="pdfZoomOut">－</button>
+          <span class="pdf-info" id="pdfZoomLabel">—</span>
+          <button id="pdfZoomIn">＋</button>
+        </div>
+        <div class="pdf-canvas-wrap" id="pdfWrap"><canvas id="pdfCanvas"></canvas></div>
+      </div>
+      <div class="tab-pane" data-pane="envelope">
+        <div class="envelope-stage">
+          <div class="envelope" id="envelope">
+            <div class="body-fold"></div>
+            <div class="flap"></div>
+            <div class="wax">封</div>
+          </div>
+          <div class="envelope-hint" id="envHint">点击信封，拆开本书的全部物料</div>
+          <div class="materials" id="materials"></div>
+        </div>
+      </div>
+    </div>`;
+
+  // PDF 样章阅读器（PDF.js 本地渲染，离线可用）
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdfjs/pdf.worker.min.js';
+  const pdfCanvas = detailBox.querySelector('#pdfCanvas');
+  const pdfCtx = pdfCanvas.getContext('2d');
+  const pdfWrap = detailBox.querySelector('#pdfWrap');
+  const pageNumEl = detailBox.querySelector('#pdfPageNum');
+  const zoomLabel = detailBox.querySelector('#pdfZoomLabel');
+  let pdfPageNo=1, baseScale=1, userScale=1, renderToken=0;
+
+  pdfjsLib.getDocument({url:b.samplePdf}).promise.then(doc=>{
+    activePdfDoc=doc;
+    return doc.getPage(1).then(page=>{
+      const v1=page.getViewport({scale:1});
+      baseScale=(pdfWrap.clientWidth-36)/v1.width; // 首次按容器宽度自动适配
+      queueRender(1);
+    });
+  }).catch(()=>{ pageNumEl.textContent='PDF 加载失败，请检查文件路径'; });
+
+  function queueRender(num){
+    if(!activePdfDoc) return;
+    pdfPageNo=num;
+    const token=++renderToken;
+    activePdfDoc.getPage(pdfPageNo).then(page=>{
+      if(token!==renderToken) return;
+      const viewport=page.getViewport({scale:baseScale*userScale});
+      const dpr=window.devicePixelRatio||1;
+      pdfCanvas.width=Math.floor(viewport.width*dpr);
+      pdfCanvas.height=Math.floor(viewport.height*dpr);
+      pdfCanvas.style.width=Math.floor(viewport.width)+'px';
+      pdfCanvas.style.height=Math.floor(viewport.height)+'px';
+      const renderCtx={canvasContext:pdfCtx,viewport};
+      if(dpr!==1) renderCtx.transform=[dpr,0,0,dpr,0,0];
+      page.render(renderCtx);
+      pageNumEl.textContent=`第 ${pdfPageNo} / ${activePdfDoc.numPages} 页`;
+      zoomLabel.textContent=Math.round(userScale*100)+'%';
+      detailBox.querySelector('#pdfPrev').disabled=pdfPageNo===1;
+      detailBox.querySelector('#pdfNext').disabled=pdfPageNo===activePdfDoc.numPages;
+    });
+  }
+  detailBox.querySelector('#pdfPrev').onclick=()=>{if(pdfPageNo>1)queueRender(pdfPageNo-1)};
+  detailBox.querySelector('#pdfNext').onclick=()=>{if(pdfPageNo<activePdfDoc.numPages)queueRender(pdfPageNo+1)};
+  detailBox.querySelector('#pdfZoomIn').onclick=()=>{userScale=Math.min(3,userScale*1.2);queueRender(pdfPageNo)};
+  detailBox.querySelector('#pdfZoomOut').onclick=()=>{userScale=Math.max(0.4,userScale/1.2);queueRender(pdfPageNo)};
+
+  // 信封
+  const envelope=detailBox.querySelector('#envelope');
+  const materials=detailBox.querySelector('#materials');
+  envelope.addEventListener('click',()=>{
+    envelope.classList.add('open');
+    materials.classList.add('show');
+    detailBox.querySelector('#envHint').textContent='全部物料已取出，点击卡片查看';
+  });
+  materials.innerHTML=b.materials.map((m,idx)=>{
+    if(m.type==='text'){
+      return `<div class="mat-card" data-textidx="${idx}">
+        <div class="m-ico">📄</div>
+        <div class="m-name">${m.name}</div>
+        <div class="m-spec">${m.spec||'文字物料'}</div>
+      </div>`;
+    }
+    if(m.type==='pdf'){
+      return `<div class="mat-card" data-pdfidx="${idx}">
+        <div class="m-ico">📕</div>
+        <div class="m-name">${m.name}</div>
+        <div class="m-spec">${m.spec||'PDF 文件，点击打开'}</div>
+      </div>`;
+    }
+    return `<div class="mat-card" data-imgidx="${idx}">
+      ${m.src?`<img class="mat-img" src="${m.src}" alt="${m.name}">`:`<div class="mat-img-ph">${m.ph||'图片占位'}</div>`}
+      <div class="m-name">${m.name}</div>
+      <div class="m-spec">${m.spec||'图片物料'}</div>
+    </div>`;
+  }).join('');
+  materials.querySelectorAll('[data-textidx]').forEach(card=>{
+    card.onclick=()=>{
+      const m=b.materials[Number(card.dataset.textidx)];
+      const content = m.name==='内容简介'?b.summary : m.name.includes('作者')?b.authorBio
+        : m.name.includes('特色')?b.features.map(f=>'· '+f).join('\n') : '【'+m.name+' · 示例占位】';
+      openModal(`<h3>${m.name}</h3><p style="white-space:pre-wrap">${content}</p>`);
+    };
+  });
+  materials.querySelectorAll('[data-imgidx]').forEach(card=>{
+    card.onclick=()=>{
+      const m=b.materials[Number(card.dataset.imgidx)];
+      openModal(`<h3>${m.name}</h3><img class="modal-img" src="${m.src}" alt="${m.name}">
+        <div class="modal-file">🖼️ 浏览器中可右键将图片另存到本地</div>`);
+    };
+  });
+  materials.querySelectorAll('[data-pdfidx]').forEach(card=>{
+    card.onclick=()=>{
+      const m=b.materials[Number(card.dataset.pdfidx)];
+      window.open(m.src,'_blank');
+    };
+  });
+
+  detailBox.querySelector('#closeDetail').onclick=closeDetail;
+  detailBox.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchTab(t.dataset.tab));
+  switchTab(tab);
+  detailOverlay.classList.add('show');
+  document.body.style.overflow='hidden';
+}
+
+function switchTab(tab){
+  detailBox.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
+  detailBox.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('active',p.dataset.pane===tab));
+}
+function closeDetail(){
+  detailOverlay.classList.remove('show');
+  document.body.style.overflow='';
+}
+detailOverlay.addEventListener('click',e=>{if(e.target===detailOverlay)closeDetail()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDetail();closeModal()}});
+
+/* 通用弹窗 */
+function openModal(html){modalBox.innerHTML=html;modalOverlay.classList.add('show')}
+function closeModal(){modalOverlay.classList.remove('show')}
+modalOverlay.addEventListener('click',e=>{if(e.target===modalOverlay)closeModal()});
+
+/* ================================================================
+   维护说明
+   ================================================================ */
+document.getElementById('helpBtn').onclick=()=>openModal(`
+  <h3>这个网站怎么用、怎么维护</h3>
+  <p><b>一、如何启动（重要）</b></p>
+  <ul>
+    <li>双击 <b>“启动我的书架.bat”</b>：会自动启动本地服务并打开浏览器，以后每次都这样打开。</li>
+    <li>任务栏会出现一个最小化的服务窗口，关掉它即停止服务。</li>
+    <li>不要直接双击 index.html：浏览器安全策略会拦截本地 PDF，必须通过 bat 启动。</li>
+  </ul>
+  <p style="margin-top:14px"><b>二、日常使用</b></p>
+  <ul>
+    <li>悬停正封面：书本微微上浮放大；书后露出的信封点击可直接看物料。</li>
+    <li>点击封面进入详情：样章为 PDF，页面内可翻页、缩放，手机和微信里也能正常显示。</li>
+    <li>顶部搜索框支持书名、作者、标签、简介、特色的关键词匹配。</li>
+  </ul>
+  <p style="margin-top:14px"><b>三、替换为真实物料</b></p>
+  <ul>
+    <li>封面：图片放进 assets/，在 coverImage 字段填写路径，书架自动替换占位封面。</li>
+    <li>样章 PDF：放进 assets/pdf/，修改 samplePdf 字段路径即可。</li>
+    <li>新增一本书：复制任意一本书的数据段改字段，信封物料按同样格式列出。</li>
+  </ul>
+  <p style="margin-top:14px"><b>四、文件夹结构</b></p>
+  <ul>
+    <li>assets/pdfjs/ 是 PDF 阅读器库，请勿删除；assets/covers/ 放封面，assets/pdf/ 放样章，assets/photos/ 放实拍与方图。</li>
+    <li>文件命名固定规则，找东西只靠文件名，不靠记忆。</li>
+  </ul>
+  <div class="note">
+    “AI 问答”是下一阶段功能：当前为离线关键词检索，免费、隐私；升级后可用自然语言提问
+    （如“哪本适合馆配？”“祥瑞百灵各档定价多少？”），需要联网接接口、按调用付费，建议先把真实物料填齐再升级。
+  </div>
+`);
+</script>
+</body>
+</html>
