@@ -858,10 +858,10 @@ function createSlot(b){
 /* 按当前列数把书切成行，每一行渲染成一块独立带底板的书架层 */
 /* 模块配置：决定显示顺序与分组，书的数据仍在 books 数组中，不改动 */
 const modules=[
-  {name:'精品图文',ids:['xiangrui','caomu','fuyang','qinghai','gugong','zhaoxiong','aiziji','huabing']},
-  {name:'轻学术',ids:['makesi','xinwen','yuji','shanhai','zhizhi','liaanxiang']},
-  {name:'学术著作',ids:['chamu','bowuguan']},
-  {name:'引进版图书',ids:['lijie','timian']}
+  {name:'精品图文',ids:['xiangrui','caomu','fuyang','qinghai','gugong']},
+  {name:'轻学术',ids:['makesi','xinwen','yuji','shanhai','zhizhi','zhaoxiong','aiziji']},
+  {name:'学术著作',ids:['chamu','bowuguan','liaanxiang']},
+  {name:'引进版图书',ids:['lijie','timian','huabing']}
 ];
 function renderLibrary(){
   library.innerHTML='';
