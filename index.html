@@ -110,6 +110,7 @@
   .fb-deco{width:30px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-bottom:16px}
   .fb-title{font-size:19px;font-weight:700;letter-spacing:3px;text-align:center;line-height:1.5;flex:1;display:flex;align-items:center}
   .fb-author{font-size:11px;letter-spacing:1px;opacity:.85}
+  .pub-badge{position:absolute;top:7px;left:50%;transform:translateX(-50%);z-index:6;background:linear-gradient(135deg,#d06b4c,#b5472f);color:#fff;font-size:10px;font-weight:700;letter-spacing:.4px;padding:3px 9px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 6px rgba(150,60,40,.4);pointer-events:none}
   .fb-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .fb-shelf-img{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom center}
   .book-slot:hover .front-book{transform:scale(1.06) translateY(-10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),12px 18px 30px rgba(120,95,60,.3)}
@@ -771,24 +772,30 @@ const books = [
   {
     id:'zhaoxiong',
     title:'我要上山找熊',
-    author:'（待填作者）',
-    price:'（待填）',
-    pubDate:'2027.4',
+    author:'李垭怡 著',
+    price:'59元',
+    physW:130,physH:185,pubDate:'2027.9',submitDate:'2027.4',
     spine:'#5a7a4a',
     coverImage:null,
     samplePdf:'assets/sample-placeholder.pdf',
-    tags:[],
-    brief:'（新书筹备中，内容简介待补）',
-    summary:'【内容简介 · 示例占位】\n新书筹备中，待补充真实简介。',
-    authorBio:'【作者简介 · 示例占位】\n请替换为作者真实信息。',
-    features:[],
+    tags:['自然','生态','非虚构','田野调查','动物'],
+    brief:'三次上三江源，在人熊冲突里寻找超越二元对立的关怀型方案',
+    summary:'一个学侦查的女孩，三次上青海三江源，只想搞清楚：熊到底有多“坏”？\n她最初只想知道棕熊闯进牧民家里撞坏几面墙、咬死多少头牦牛、保险能赔多少钱。但当她听到一个喇嘛说“熊也要活”，看到救护中心里那只像小狗一样在水池里打滚的黑熊，她意识到自己一直在听“受害者”的声音，却从没问过熊是怎么想的。\n从“人”到“养熊人”，再到“熊”本身，调查重点在不断转变，人与熊、人与动物、人与生态的关系在作者笔下逐渐展开。“在去解决‘人熊冲突’这个问题之前，我需要再去看看，其中的人是如何的，熊是如何的。以及，这是否真的是一个问题。”\n近年来，随着棕熊种群的有效恢复与牧民生活方式的变迁，熊进入人类社区的事件频发，牧民的财产与生命安全受到威胁，保护与发展的矛盾在此刻显得尤为突出。本书正是想深入这一矛盾的核心，去探寻超越简单二元对立的“第三条道路”，回应在中国生态保护取得历史性成就的今天，我们该如何应对随之加剧的“人与野生动物冲突”的现实难题。\n作者在本书中不仅呈现了棕熊与牧民之间的真实冲突，也探索了一条超越“保护 vs. 发展”二元对立的“关怀型解决方案”。全书结构独特，正文章节之间穿插创作手记，最后附以珍·古道尔对本次调研项目的支持、缘分以及作者与她的会面和回忆。\n本书将赠送珍·古道尔的亲笔回信。装帧设计为软精装小开本，便于随身携带，适合在旅途、户外或静读时翻阅。',
+    authorBio:'李垭怡，单向街“共同叙事”创作者支持计划入围作者，中国政法大学侦查学硕士，《中国政法大学研究生学报》责任编辑，北京根与芽长风行动学员。\n从在实验室做指印显现、在小巷子便衣抓捕，到去往三江源调研人熊关系、走过雪山、海洋、森林、草甸看各地人与兽的故事，最后回到桌前，拿起笔。我愿将这些故事一直写下去，留住一片天地之间生命的复杂与美。',
+    features:[
+      '“熊也不全是坏蛋，人也不全是好人”：传统思路把人熊冲突理解为熊破坏人类的财产和生命安全，但调研发现熊的攻击行为其实来自生态环境、政策等复杂外界因素的变化，养熊取胆的场主也会给生病的熊留鸡蛋和水果。本书提出并实践以动物福利为核心的“关怀型解决方案”，如“看见熊”戏剧工作坊，通过共情与沟通尝试缓解人熊矛盾，具有方法论上的原创性与可推广性',
+      '回应时代生态难题：聚焦棕熊种群恢复与牧民生活方式变迁叠加下的真实冲突，紧扣“生态保护成效显著，但人与野生动物矛盾加剧”这一当下中国乃至全球共同面临的现实难题，具有强烈的时代议题性',
+      '第一手田野调研与个人成长并行：以三次上三江源的真实经历为主线，穿插调研数据、牧民访谈、日记及项目报告，既呈现严谨的生态与社会观察，也展现一个年轻创作者的认知蜕变，兼具纪实性与感染力',
+      '“上山找熊”，其实是在找“人该怎么活”：书名听起来像荒野冒险，但全书三分之二的篇幅都在写人——从“我只想搞清楚保险赔多少”到“我发现问题不是熊，是我们看待问题的方式”。熊只是镜子，照出人的恐惧、傲慢、愧疚与可能的善意'
+    ],
     materials:[
-      {type:'text',name:'内容简介',spec:''},
-      {type:'text',name:'作者简介',spec:''},
-      {type:'text',name:'本书特色与卖点',spec:''},
-      {type:'image',name:'详情图',spec:'',ph:'详情图占位'},
-      {type:'image',name:'方图',spec:'',ph:'方图占位'},
-      {type:'image',name:'实拍图',spec:'',ph:'实拍图占位'}
+      {type:'text',name:'内容简介',spec:'三江源人熊冲突'},
+      {type:'text',name:'作者简介',spec:'李垭怡'},
+      {type:'text',name:'本书特色与卖点',spec:'四大卖点'},
+      {type:'text',name:'核心读者对象',spec:'六类目标读者',content:'自然/环保爱好者与公益从业者：关注生态保护、野生动物救助、人兽冲突议题，自然保护中心等机构的参与者及志愿者。\n非虚构文学读者：喜欢《梁庄在中国》《寂静的春天》《我的野生动物朋友》等纪实作品，尤其偏爱有故事感和人文温度的田野调查类写作。\n单向街/单读及青年创作者社群：作者为单向街“共同叙事”计划入围者，天然吸引该平台读者及关注青年非虚构创作的群体。\n对“冲突与和解”主题感兴趣的泛人文读者：对人如何与“异己”（动物、陌生人、对立面）共情、如何超越二元对立有兴趣，包括心理学、教育、社会工作等领域从业者。\n户外旅行者与“轻阅读”人群：软精装小开本、便携、10万字左右，适合旅途、露营、通勤时翻阅。\n珍·古道尔关注者及动物福利倡导者：书中附珍·古道尔亲笔回信，并描写她晚年的真实状态，吸引其追随者及关注动物福利的群体。'},
+      {type:'text',name:'宣传营销方案',spec:'新媒体+播客+线下',content:'新媒体平台运营及达人合作：覆盖微博、豆瓣、小红书、抖音、B站、视频号，合作非虚构、自然动物、情感心理、泛文化类博主；豆瓣提前建条目，组织“豆瓣共读”，目标评分≥8.0。\n播客投放：在《故事FM》等非虚构播客投放3-5期作者对谈，选题包括“侦查学硕士为什么研究熊”“熊撞墙保险赔不赔”“养熊人竟是好人”“珍·古道尔不为人知的细节”。\n线下活动：在单向空间或根与芽合作场地举办首发活动（作者分享+“看见熊”戏剧工作坊），邀请书中人物Toby或雪境机构负责人对谈。\n媒体发稿：在界面文化、单读、理想国等媒体发布书评、作者自述或编辑手记。\n随书赠品与装帧：附赠珍·古道尔亲笔回信复制品，可选配定制书签/明信片；强调软精装小开本，适合旅途、户外、静读。\n作者个人品牌持续运营：在个人公众号/小红书/视频号分享未收录的调研故事、熊的冷知识、人兽冲突动态，建立读者群定期互动。'},
+      {type:'text',name:'项目备注',spec:'共同叙事计划',content:'单向街基金会发起“共同叙事”创作者支持计划，由重庆腾讯可持续发展基金会资助，单读作为战略协同伙伴参与运营。\n作者为“共同叙事”入围者，获得3万元创作基金；按期提交作品后，有机会获得最高12万元人民币的作品激励金。'},
+      {type:'text',name:'样章试读',spec:'Toby与珍·古道尔',content:'Toby不喜欢别人叫他张老师，从十几岁的年轻人到几十岁的老年人，都直接叫他Toby。他说这个名字来自以前做酒店管理时被随机分发的一个名牌，挺好用的。\n2003年，Toby正忙着给自己的翻译公司拉生意。一个媒体朋友受邀参观黑熊救护中心后，告诉他那里缺翻译。Toby去谈生意，结果发现他们需要的只是一位初级全职翻译，月薪1200。“所以最后我的生意没拉成，反倒让自己成了一个初级翻译，不过我要了3500。”Toby笑着说，虽然后来他又成了那里的总经理。\n之前听说他救熊时都不会去看那些熊，我问他为什么。“我大概从05年开始救熊，有时一次救下十几头。每一只熊都有它们自己的眼睛，你甚至不用特别认真，就会发现那和许多小朋友的眼睛一样，一下就能触动你。”“怎么讲呢，我知道我是个心软的人。但当你把动物救助当做一份工作，就会发现心软有时候会成为阻碍。有时候我们会面对不幸的结果，很多熊受到的伤害无法治愈，在专业指导下要进行安乐死。如果我心软了，兽医们可能就为难了。所以我会倾向于不去接触它们，刻意保持距离，只要把它们救下来，会有更专业的人去对待它们。”\n“那养熊的人呢？”我知道Toby以前去暗访养熊场。“当时全中国有六七十家养熊场，主要分布在东北、四川、云南。我去的时候要想办法取得对方信任，免不了一起吃饭聊天。一开始我和同事们都觉得他们是做坏事的人，会想象他们残忍、冷漠。但我去了后发现，几乎每一个养熊场主都是正常人，不是十恶不赦的大坏蛋。有些场主在家养两三只黑熊，就像养鸡养猪一样日常，只是没意识到取胆的伤口给熊带来多大痛苦。有的场主还舍不得吃贵的水果鸡蛋，让给生病的熊补充营养。他们会对我这样的陌生人一杯热茶，关心我吃了没有、衣服够不够暖。只能说，他们很不幸地选择了这样一个生意。”顿了顿，他继续说道，“这么好的人和这么好的熊，为什么要发生这样的苦。”这一句话我记了好久，也让我觉得一定要写这篇文章。\n“我们的工作不是要证明谁是好人谁是坏人，或者制裁谁，而是希望停止这种苦。”\nJane是个有趣的老太太。纪录片里一位观众对她说：我喜欢你。Jane说，那也比说讨厌我好哇。这次来中国，她一下飞机就直奔科技馆接受采访、做演讲，好几个麦克风别在腰间，她做鬼脸抱怨：你们让一个lady上厕所好难！为了保护她，四位伙伴化身贴身保安，穿着黑衣服，上面有金色小蝴蝶。拍大合影时喊口号不整齐，Jane拿过话筒“wait wait wait！”然后学黑猩猩叫，所有人都安静了。慈善晚宴上，为了让最后一排来宾也看见她，她要站在凳子上演讲，不要人扶，40分钟后才肯下来，说要不把凳子也拍卖了。\nJane也是个普通老太太。抵达北京不到48小时，她已完成八场重要活动，还有无数签名合影，她从不回绝。最后Toby不得不对我们说，一定要保护好Jane，让她休息，他说的时候眼里含着泪水。她签字的右手、衰老的眼睛，是这样长年累月被慢慢磨损的。九十多岁的她说，I am not allowed to feel tired。她的背已经弯曲，无法自己梳头，可大众看见的只有她站立的身躯，像永远不会倒下。有一天，她对Toby说，I am dying。她独自与死亡争夺时间，用生命支持保护地球与人类的事业。\n每次演讲，Jane都会说：“我们人类正站在漫长且黑暗的隧道口，隧道的尽头有点点星光，那就是希望。但这点星光不会主动走向我们，无动于衷的等待没有任何作用。我们必须开始行动，主动接近那点星光。”\n像她当年要去森林里研究黑猩猩，也像她那晚站在凳子上，面对问题，她从来都洒脱地主动去行动。我们能做的，也只有主动行动。这是一件朴素的、又常常被遗忘的事情。'}
     ]
   },
   {
@@ -869,6 +876,15 @@ function getUnit(){
 }
 let columns = getColumns();
 
+function isFuturePub(pubDate){
+  if(!pubDate) return false;
+  const m=String(pubDate).match(/(\d{4})\.(\d{1,2})/);
+  if(!m) return false;
+  const now=new Date();
+  const pubYM=(+m[1])*12+(+m[2]-1);
+  const nowYM=now.getFullYear()*12+now.getMonth();
+  return pubYM>nowYM;
+}
 function createSlot(b){
   const slot = document.createElement('div');
   slot.className='book-slot';
@@ -883,10 +899,12 @@ function createSlot(b){
     : `<span class="fb-deco"></span>
        <span class="fb-title" style="font-size:${titleSize}px">${b.title}</span>
        <span class="fb-author">${b.author}</span>`;
+  const pubBadge = isFuturePub(b.pubDate) ? `<span class="pub-badge">预计 ${b.pubDate}</span>` : '';
   slot.innerHTML = `
     <div class="envelope-behind" title="打开物料信封"></div>
     <div class="front-book ${b.shelfImage?'is-cut':''}" style="width:${bw}px;height:${bh}px;${b.shelfImage?'':`background:linear-gradient(160deg,${shade(b.spine,15)},${b.spine} 55%,${shade(b.spine,-25)})`}">
       ${bookInner}
+      ${pubBadge}
     </div>`;
   slot.querySelector('.front-book').addEventListener('click',()=>openBook(b.id,'sample'));
   slot.querySelector('.envelope-behind').addEventListener('click',e=>{e.stopPropagation();openBook(b.id,'envelope')});
